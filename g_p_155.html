@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แฟลชการ์ดสำนวนภาษาอังกฤษ (G–P) ครบ 155 คำ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Prompt', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              bg: '#f4f6fb',
+              card: '#ffffff',
+              indigo: '#eef2ff',
+              accent: '#6366f1',
+              accentHover: '#4f46e5',
+              slate: '#64748b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 3D Flip Animation Styles */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom scrollbar for filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-pastel-bg text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Main Container -->
+  <div class="w-full max-w-3xl mx-auto px-4 py-6 sm:py-8 flex-grow flex flex-col">
+    
+    <!-- Header -->
+    <header class="text-center mb-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold mb-2.5 tracking-wide">
+        <span>ENGLISH IDIOMS</span>
+        <span class="w-1 h-1 rounded-full bg-indigo-400"></span>
+        <span>หมวด G–P • ครบ 155 คำ</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">แฟลชการ์ดสำนวนภาษาอังกฤษ</h1>
+      <p class="text-sm text-slate-500 mt-1">คลิกที่การ์ดหรือกด Spacebar เพื่อพลิกดูคำแปลภาษาไทย</p>
+    </header>
+
+    <!-- Progress & Stats Bar -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5 text-sm">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span class="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg font-medium text-xs sm:text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            จำได้แล้ว: <strong id="known-count">0</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg font-medium text-xs sm:text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            ยังจำไม่ได้: <strong id="review-count">0</strong>
+          </span>
+        </div>
+        <div class="text-slate-500 font-medium text-xs sm:text-sm">
+          ความคืบหน้า <span id="progress-percent" class="text-indigo-600 font-bold">0%</span> (<span id="total-reviewed">0</span>/155)
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden flex">
+        <div id="progress-known" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+        <div id="progress-review" class="bg-amber-400 h-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Search Bar & Action Controls -->
+    <div class="flex flex-col sm:flex-row gap-2.5 mb-3.5">
+      <div class="relative flex-grow">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
+        </svg>
+        <input id="search-input" type="text" placeholder="ค้นหาสำนวนภาษาอังกฤษ หรือความหมายภาษาไทย..." class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition shadow-sm">
+        <button id="clear-search-btn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" title="ล้างคำค้นหา">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 justify-end">
+        <button id="shuffle-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-medium hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 active:scale-95 transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+          สลับลำดับ
+        </button>
+        <button id="reset-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-rose-600 text-sm font-medium hover:bg-rose-50 hover:border-rose-200 active:scale-95 transition shadow-sm" title="รีเซ็ตความคืบหน้าและลำดับ">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          รีเซ็ต
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-5" id="filter-container">
+      <!-- Pills injected by JS -->
+    </div>
+
+    <!-- Flashcard Area -->
+    <main class="flex-grow flex flex-col items-center justify-center">
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden w-full bg-white rounded-3xl border border-slate-200/80 p-10 text-center shadow-sm mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="text-slate-700 font-semibold">ไม่พบสำนวนที่ตรงกับการค้นหา</p>
+        <p class="text-sm text-slate-400 mt-1">ลองเปลี่ยนคำค้นหา หรือเลือกหมวดตัวอักษร "ทั้งหมด 155"</p>
+      </div>
+
+      <!-- Active Card UI -->
+      <div id="card-ui" class="w-full flex flex-col items-center">
+        <!-- Card Counter & Status Badge -->
+        <div class="w-full flex items-center justify-between mb-2.5 px-1">
+          <span id="card-counter" class="text-sm font-semibold text-slate-500">ใบที่ 1 จาก 155</span>
+          <span id="card-status-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full"></span>
+        </div>
+
+        <!-- 3D Flip Card Wrapper -->
+        <div id="flashcard-wrapper" class="w-full h-80 sm:h-96 perspective-1000 cursor-pointer select-none mb-6">
+          <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+            
+            <!-- FRONT SIDE (English Idiom) -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-md border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between">
+              <!-- Top Row: Letter Badge & Audio Button -->
+              <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-2">
+                  <span id="front-letter" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 font-bold text-sm border border-indigo-100">G</span>
+                  <span id="front-id" class="text-xs font-medium text-slate-400">#1</span>
+                </div>
+                
+                <button id="speak-btn" type="button" title="ฟังเสียงอ่าน" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 border border-slate-200/80 text-xs font-medium transition active:scale-95">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                  </svg>
+                  ฟังเสียง
+                </button>
+              </div>
+
+              <!-- Center: Idiom Text -->
+              <div class="text-center my-auto px-2">
+                <h2 id="front-text" class="text-2xl sm:text-4xl font-bold text-slate-800 leading-snug tracking-tight">Go out on a limb</h2>
+              </div>
+
+              <!-- Bottom: Flip Prompt -->
+              <div class="text-center text-xs text-slate-400 font-medium">
+                แตะที่การ์ด หรือกด Spacebar เพื่อดูความหมาย
+              </div>
+            </div>
+
+            <!-- BACK SIDE (Thai Meaning) -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-3xl shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <!-- Top Row -->
+              <div class="flex items-center justify-between w-full">
+                <span class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-white/15 text-indigo-100 font-medium text-xs backdrop-blur-sm">ความหมายภาษาไทย</span>
+                <span id="back-letter" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white/15 text-white font-bold text-xs">G</span>
+              </div>
+
+              <!-- Center: Thai Meaning -->
+              <div class="text-center my-auto px-2 overflow-y-auto max-h-56">
+                <p id="back-text" class="text-xl sm:text-3xl font-semibold leading-relaxed text-white">สุ่มเสี่ยง</p>
+                <p id="back-idiom-sub" class="text-sm text-indigo-200 mt-4 font-medium"></p>
+              </div>
+
+              <!-- Bottom: Flip Back Reminder -->
+              <div class="text-center text-xs text-indigo-200/90">
+                คลิกอีกครั้งเพื่อกลับไปด้านหน้า
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Status Action Buttons (Mark Known / Review) -->
+        <div class="w-full max-w-md grid grid-cols-2 gap-3 mb-4">
+          <button id="mark-review-btn" type="button" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-sm transition active:scale-95 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            ยังจำไม่ได้
+          </button>
+          <button id="mark-known-btn" type="button" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold text-sm transition active:scale-95 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            จำได้แล้ว
+          </button>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="w-full max-w-md flex items-center justify-between gap-4">
+          <button id="prev-btn" type="button" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-sm transition active:scale-95 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            ก่อนหน้า
+          </button>
+          <button id="next-btn" type="button" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm transition active:scale-95 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+            ถัดไป
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Keyboard Shortcuts Info -->
+    <footer class="mt-8 text-center text-xs text-slate-400">
+      <p class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <span><kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500 font-sans">Space</kbd> พลิกการ์ด</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500 font-sans">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500 font-sans">→</kbd> เปลี่ยนการ์ด</span>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm px-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-6 text-center">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">รีเซ็ตความคืบหน้า?</h3>
+      <p class="text-sm text-slate-500 mb-5">สถานะ "จำได้แล้ว / ยังจำไม่ได้" ทั้งหมดจะถูกล้าง และลำดับการ์ดจะกลับเป็นค่าเริ่มต้น</p>
+      <div class="flex gap-3">
+        <button id="cancel-reset-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm transition">ยกเลิก</button>
+        <button id="confirm-reset-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-medium text-sm transition">ยืนยันรีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete dataset of all 155 English Idioms (G–P)
+    const ALL_IDIOMS = [
+      // [G] 1-11
+      { id: 1, letter: 'G', front: 'Go out on a limb', back: 'สุ่มเสี่ยง' },
+      { id: 2, letter: 'G', front: 'Go pear-shaped', back: 'เฟล ผิดพลาด' },
+      { id: 3, letter: 'G', front: 'Go with the flow', back: 'ทำตัวไหลไปตามกระแสน้ำ ไม่อยากมีปัญหากับใครก็ทำตามเขา หรือเออๆออๆกับเขาไป' },
+      { id: 4, letter: 'G', front: 'Green around the gills', back: 'ดูป่วยหรือดูไม่สบาย' },
+      { id: 5, letter: 'G', front: 'Give and take', back: 'ประนีประนอม' },
+      { id: 6, letter: 'G', front: "Give one's two cents", back: 'ออกความคิดเห็น' },
+      { id: 7, letter: 'G', front: 'Give someone a holler', back: 'ติดต่อไป' },
+      { id: 8, letter: 'G', front: 'Give someone the cold shoulder', back: 'เมินเฉย, เย็นชาใส่ใครบางคน' },
+      { id: 9, letter: 'G', front: 'Give someone the old heave-ho', back: 'ไล่ใครบางคนออก' },
+      { id: 10, letter: 'G', front: 'Give something a whirl', back: 'ลองดู, ลองทำดู' },
+      { id: 11, letter: 'G', front: 'Give the green light', back: 'อนุมัติ, ผ่าน' },
+
+      // [H] 12-40
+      { id: 12, letter: 'H', front: 'Hands are tied', back: 'ทำไรมากไม่ได้เพราะเราไม่มีอำนาจจะทำ' },
+      { id: 13, letter: 'H', front: 'Hands down', back: 'อย่างง่ายดาย, อย่างไม่ต้องสงสัย' },
+      { id: 14, letter: 'H', front: 'Hard nut to crack', back: 'ปัญหาที่รับมือยากหรือคนที่รับมือยาก' },
+      { id: 15, letter: 'H', front: "Have (one's) head in the clouds", back: 'มโน, เพ้อฝัน' },
+      { id: 16, letter: 'H', front: 'Have a ball', back: 'มีช่วงเวลาที่สนุกมากๆ' },
+      { id: 17, letter: 'H', front: "Have a chip on one's shoulder", back: 'ไม่พอใจ, ขุ่นเคือง' },
+      { id: 18, letter: 'H', front: 'Have a whale of a time', back: 'มีความสุขมาก' },
+      { id: 19, letter: 'H', front: 'Have bigger fish to fry', back: 'มีสิ่งที่สำคัญกว่านี้ที่ต้องทำ' },
+      { id: 20, letter: 'H', front: 'Have egg on your face', back: 'อับอายขายหน้า, ขายขี้หน้า' },
+      { id: 21, letter: 'H', front: 'Have foot-in-mouth disease', back: 'พูดอะไรไม่ยั้งคิดออกมา' },
+      { id: 22, letter: 'H', front: 'Have hand of aces / hold all the aces', back: 'ถือไพ่เหนือกว่า' },
+      { id: 23, letter: 'H', front: 'Have one over the eight', back: 'เมามาย' },
+      { id: 24, letter: 'H', front: 'Have something in the bag', back: 'ชนะแน่นอน, ต้องได้มาแน่นอน' },
+      { id: 25, letter: 'H', front: 'Have the time of your life', back: 'มีช่วงเวลาที่ดีหรือที่สนุก' },
+      { id: 26, letter: 'H', front: 'Have your nose in the air', back: 'ทำตัวหยิ่งหรือคิดว่าตัวเองเหนือกว่าคนอื่น' },
+      { id: 27, letter: 'H', front: 'Have your say', back: 'มีโอกาสพูดหรือแสดงความคิดเห็น' },
+      { id: 28, letter: 'H', front: 'Head south', back: 'ลดลงหรือแย่ลง' },
+      { id: 29, letter: 'H', front: 'Head and shoulders above', back: 'เหนือกว่ามาก หรือ ดีกว่ามาก' },
+      { id: 30, letter: 'H', front: 'Heads up (excl.)', back: 'พร้อม หรือ เตรียมตัวให้พร้อม' },
+      { id: 31, letter: 'H', front: 'Heavens open', back: 'ฝนตกหนักมาก' },
+      { id: 32, letter: 'H', front: 'Hit it out of the park', back: 'ทำอะไรอย่างยอดเยี่ยมสุดๆ' },
+      { id: 33, letter: 'H', front: 'Hit the books', back: 'อ่านหนังสือหรือท่องหนังสือ' },
+      { id: 34, letter: 'H', front: 'Hit the hay, Hit the sack', back: 'เข้านอน' },
+      { id: 35, letter: 'H', front: 'Hit the nail on the head', back: 'พูดจี้ใจดำ หรือ พูดตรงประเด็น' },
+      { id: 36, letter: 'H', front: 'Hit the roof', back: 'โกรธมากๆ' },
+      { id: 37, letter: 'H', front: 'Hit the spot', back: 'ถูกใจ, โดนใจ' },
+      { id: 38, letter: 'H', front: "Hold one's peace", back: 'เงียบเฉย' },
+      { id: 39, letter: 'H', front: 'Hold your horses', back: 'ใจเย็นๆ ช้าก่อน รอเดี๋ยว' },
+      { id: 40, letter: 'H', front: 'Hot potato', back: 'ประเด็นร้อนที่น่าถกเถียงกัน' },
+
+      // [I] 41-64
+      { id: 41, letter: 'I', front: "I'm all ears", back: 'พูดมาเลย ฟังอยู่' },
+      { id: 42, letter: 'I', front: 'In a nutshell', back: 'สรุปย่อๆสั้นๆเลยนะ' },
+      { id: 43, letter: 'I', front: 'In a pickle', back: 'ตกที่นั่งลำบาก, สถานการณ์ที่ยุ่งยาก' },
+      { id: 44, letter: 'I', front: 'In broad daylight', back: 'กลางวันแสกๆ' },
+      { id: 45, letter: 'I', front: 'In clover', back: 'มีชีวิตที่ดี (ฟีลรวยๆมีเงินใช้)' },
+      { id: 46, letter: 'I', front: 'In full swing', back: 'แบบสุดเหวี่ยง' },
+      { id: 47, letter: 'I', front: 'In hot water', back: 'ตกที่นั่งลำบาก, สถานการณ์ที่ยุ่งยาก' },
+      { id: 48, letter: 'I', front: 'In the blink of an eye', back: 'เร็วมาก, ทันใดนั้น' },
+      { id: 49, letter: 'I', front: 'In the cards', back: 'รอดูเลย น่าจะเกิดขึ้นแหละ, เป็นไปได้มาก' },
+      { id: 50, letter: 'I', front: '(keep) in the dark', back: 'ปกปิดความจริง' },
+      { id: 51, letter: 'I', front: "In the driver's seat", back: 'อยู่ในตำแหน่งที่เป็นผู้ควบคุม' },
+      { id: 52, letter: 'I', front: 'In the long run', back: 'ในระยะยาว' },
+      { id: 53, letter: 'I', front: 'In the nick of time', back: 'อย่างทันท่วงที หรือ อย่างทันเวลา' },
+      { id: 54, letter: 'I', front: 'In the pipeline', back: 'กำลังดำเนินการ, กำลังเตรียมการ' },
+      { id: 55, letter: 'I', front: 'In the red', back: 'ขาดทุน' },
+      { id: 56, letter: 'I', front: 'In the same boat', back: 'ลงเรือลำเดียวกัน, ตกอยู่สถานการณ์เดียวกัน' },
+      { id: 57, letter: 'I', front: 'It never rains but it pours', back: 'เคราะห์ซ้ำกรรมซัด, เวลาเกิดเรื่องแย่มันจะเกิดพร้อมกัน' },
+      { id: 58, letter: 'I', front: 'It takes two to tango', back: 'ตบมือข้างเดียวมันไม่ดัง ของงี้ต้องทั้งสองฝ่าย' },
+      { id: 59, letter: 'I', front: "It won't fly", back: 'มันไม่เวิร์คหรอก' },
+      { id: 60, letter: 'I', front: 'Itchy feet', back: 'ชีพจรลงเท้า, ชอบเดินทาง' },
+      { id: 61, letter: 'I', front: "It's all greek to me", back: 'ไม่เข้าใจอะไรเลย งงมาก' },
+      { id: 62, letter: 'I', front: "It's no skin off my (your) nose", back: 'ฉันก็ไม่เดือดร้อนอะไร, ไม่กระทบฉันหรอก' },
+      { id: 63, letter: 'I', front: "It's not rocket science", back: 'นั่นไม่ยากหรอก มันก็ง่ายอยู่' },
+      { id: 64, letter: 'I', front: "I've had it up to here", back: 'พอกันที จะหมดความอดทนแล้ว' },
+
+      // [J] 65-71
+      { id: 65, letter: 'J', front: 'Jack of all trades', back: 'คนทำงานได้หลายอย่าง, รอบรู้ไปหมด' },
+      { id: 66, letter: 'J', front: 'Join the club', back: 'หัวอกเดียวกันเลย (เจอเรื่องราวมาเหมือนกัน)' },
+      { id: 67, letter: 'J', front: 'Jump on the bandwagon', back: 'ตามกระแส ตามเทรนด์' },
+      { id: 68, letter: 'J', front: 'Jump the gun', back: 'ทำอะไรก่อนเวลาอันควร, ด่วนเกิน' },
+      { id: 69, letter: 'J', front: 'Just around the corner', back: 'ใกล้ๆนี้เอง, ใกล้จะถึงแล้ว' },
+      { id: 70, letter: 'J', front: 'Just for the record', back: 'ขอบอกให้รู้หน่อยนะว่า...' },
+      { id: 71, letter: 'J', front: 'Just what the doctor ordered', back: 'สิ่งที่ต้องการอยู่พอดี' },
+
+      // [K] 72-85
+      { id: 72, letter: 'K', front: 'Keep (something) at bay', back: 'ช่วยให้พ้นจาก..., ทำให้บางอย่างอยู่ห่างออกไป' },
+      { id: 73, letter: 'K', front: 'Keep a stiff upper lip', back: 'การเก็บอารมณ์ เก็บซ่อนความรู้สึก' },
+      { id: 74, letter: 'K', front: 'Keep an eye on', back: 'จับตาดู' },
+      { id: 75, letter: 'K', front: 'Keep an eye peeled', back: 'เฝ้าดู เฝ้าระวัง จับตาดู' },
+      { id: 76, letter: 'K', front: 'Keep it under your hat', back: 'อย่าบอกใคร, รักษาความลับไว้' },
+      { id: 77, letter: 'K', front: "Keep someone at arm's length", back: 'รักษาระยะห่าง' },
+      { id: 78, letter: 'K', front: 'Keep your nose clean', back: 'อย่าสร้างปัญหา หรือ ไม่สร้างปัญหา' },
+      { id: 79, letter: 'K', front: 'Kick the bucket', back: 'ตายหรือเสียชีวิต' },
+      { id: 80, letter: 'K', front: 'Kill two birds with one stone', back: 'ยิงปืนนัดเดียวได้นกสองตัว' },
+      { id: 81, letter: 'K', front: 'Kith and kin', back: 'วงศาคณาญาติ' },
+      { id: 82, letter: 'K', front: 'Knock on wood', back: 'ขอให้มันเป็นแบบนั้นเถอะนะ (ขอให้โชคดี)' },
+      { id: 83, letter: 'K', front: 'Knock up', back: 'ทำให้ตั้งครรภ์ (ฟีลไปทำผู้หญิงท้องนั่นเอง)' },
+      { id: 84, letter: 'K', front: 'Knockout', back: 'ผู้หญิงที่สวยมากกกจนเราจะเป็นลมได้เลย555' },
+      { id: 85, letter: 'K', front: "Know (something) like the back of one's hand", back: 'คุ้นเคยดี, รู้ดี' },
+
+      // [L] 86-110
+      { id: 86, letter: 'L', front: 'Larger than life', back: 'โดดเด่น, น่าประทับใจ' },
+      { id: 87, letter: 'L', front: 'Last but not least', back: 'แม้จะถูกจัดไว้ตอนท้าย ก็มีความสำคัญไม่น้อยเลย' },
+      { id: 88, letter: 'L', front: 'Learn the ropes', back: 'เรียนรู้ ลงมือทำ' },
+      { id: 89, letter: 'L', front: 'Leave someone in the lurch', back: 'ทิ้งใครบางคนให้อยู่กับความลำบาก' },
+      { id: 90, letter: 'L', front: 'Lend an ear', back: 'ฟังหรือรับฟัง' },
+      { id: 91, letter: 'L', front: 'Let bygones be bygones', back: 'อะไรที่แล้วก็ให้มันแล้วไป' },
+      { id: 92, letter: 'L', front: "Let one's hair down", back: 'ปล่อยใจจอยๆฟีลๆ ผ่อนคลายสนุกๆ' },
+      { id: 93, letter: 'L', front: 'Let sleeping dogs lie', back: 'อย่าไปพูดถึงปัญหาที่จบไปแล้ว ให้มันจบไป' },
+      { id: 94, letter: 'L', front: 'Let the cat out of the bag', back: 'เปิดเผยความลับ' },
+      { id: 95, letter: 'L', front: "Lick one's wounds", back: 'พักฟื้นจากความพ่ายแพ้หรือเจ็บปวด' },
+      { id: 96, letter: 'L', front: 'Life is a bowl of cherries', back: 'ชีวิตดีมาก (บางทีก็ใช้แบบประชด ที่แปลว่าชีวิตแย่)' },
+      { id: 97, letter: 'L', front: 'Light a fire under someone', back: 'กระตุ้นให้ใครบางคนทำงานหนัก' },
+      { id: 98, letter: 'L', front: 'Light at the end of the tunnel', back: 'มีแสงสว่างที่ปลายอุโมงค์ คือเห็นทางออกแล้วหลังจากชีวิตประสบเคราะห์กรรมหนักมานาน' },
+      { id: 99, letter: 'L', front: 'Like taking candy from a baby', back: 'ง่ายมาก' },
+      { id: 100, letter: 'L', front: 'Like two peas in a pod', back: 'เหมือนกันมากจนแยกไม่ออก' },
+      { id: 101, letter: 'L', front: "Lion's den", back: 'สถานที่ที่อันตรายหรือน่ากลัว' },
+      { id: 102, letter: 'L', front: "Lion's share", back: 'ส่วนแบ่งที่มากที่สุด' },
+      { id: 103, letter: 'L', front: 'Live large', back: 'ใช้ชีวิตแบบหรูหราไฮโซ' },
+      { id: 104, letter: 'L', front: 'Living under a rock', back: 'ที่บ้านมีทีวีไหมเนี่ย? ทำไมเธอตกข่าวจังเนี่ย, หลังเขา' },
+      { id: 105, letter: 'L', front: 'Long shot', back: 'ไม่น่าจะเป็นไปได้' },
+      { id: 106, letter: 'L', front: 'Look the other way', back: 'เอาหูไปนา เอาตาไปไร่' },
+      { id: 107, letter: 'L', front: 'Lose it', back: 'สติแตก, สติขาดผึง' },
+      { id: 108, letter: 'L', front: "Lose one's touch", back: 'ฝีมือตก' },
+      { id: 109, letter: 'L', front: 'Lose touch', back: 'ขาดการติดต่อ' },
+      { id: 110, letter: 'L', front: 'Low-hanging fruit', back: 'เป้าหมายที่ทำสำเร็จได้ง่าย' },
+
+      // [M] 111-130
+      { id: 111, letter: 'M', front: 'Main squeeze', back: 'สุดที่รัก, คนรัก' },
+      { id: 112, letter: 'M', front: 'Make a mountain out of a molehill', back: 'ทำเรื่องเล็กเป็นเรื่องใหญ่' },
+      { id: 113, letter: 'M', front: 'Make ends meet', back: 'เดือนชนเดือน, มีเงินพอประทังไปได้' },
+      { id: 114, letter: 'M', front: 'Make hay (while the sun shines)', back: 'น้ำขึ้นให้รีบตัก เมื่อมีโอกาสดีๆเข้ามาก็คว้าไว้' },
+      { id: 115, letter: 'M', front: 'Make waves', back: 'สร้างปัญหาหรือความขัดแย้ง' },
+      { id: 116, letter: 'M', front: 'Match made in heaven', back: 'คู่สร้างคู่สม' },
+      { id: 117, letter: 'M', front: 'May-december (adj.)', back: 'คู่รักที่อายุต่างกันหรือวัยต่างกัน' },
+      { id: 118, letter: 'M', front: 'Me time', back: 'เวลาพักผ่อนหย่อนใจส่วนตัวของเรา' },
+      { id: 119, letter: 'M', front: 'Meeting of the minds', back: 'ความเห็นพ้องต้องกัน' },
+      { id: 120, letter: 'M', front: 'Mend fences', back: 'ทำให้กลับมาคืนดีกัน' },
+      { id: 121, letter: 'M', front: 'Miss the boat', back: 'พลาดโอกาสไป' },
+      { id: 122, letter: 'M', front: 'Monday morning quarterback', back: 'คนที่วิจารณ์ บ่น ติเตียนหรือพูดถึงปัญหาข้อผิดพลาดของเรื่องที่เกิดขึ้นไปแล้ว' },
+      { id: 123, letter: 'M', front: 'Month of Sundays', back: 'เป็นเวลานานมาก, ยาวนานมาก' },
+      { id: 124, letter: 'M', front: 'More fun than a barrel of monkeys', back: 'สนุกมาก, มีเวลาที่สนุกมาก' },
+      { id: 125, letter: 'M', front: 'Move heaven and earth', back: 'พยายามอย่างสุดความสามารถ' },
+      { id: 126, letter: 'M', front: 'Move up in the world', back: 'ประสบความสำเร็จมากขึ้น' },
+      { id: 127, letter: 'M', front: 'Movers and shakers', back: 'คนที่มีอำนาจ, คนสำคัญ' },
+      { id: 128, letter: 'M', front: 'Much of a muchness', back: 'ไม่แตกต่างกันมาก เลือกอันไหนก็เท่ากัน' },
+      { id: 129, letter: 'M', front: "Mum's the word", back: 'ความลับ ไม่บอกใคร' },
+      { id: 130, letter: 'M', front: 'Music to my ears', back: 'เรื่องราวดีๆเว่อออ, สิ่งที่น่าพึงพอใจที่จะฟัง' },
+
+      // [N] 131-149
+      { id: 131, letter: 'N', front: 'Nail-biter', back: 'เหตุการณ์ที่น่าลุ้นระทึก' },
+      { id: 132, letter: 'N', front: 'Neck and neck', back: 'สูสีกันมาก, คู่คี่กันมาก' },
+      { id: 133, letter: 'N', front: 'Neck of the woods', back: 'ในละแวกพื้นที่, ในพื้นที่นั้น' },
+      { id: 134, letter: 'N', front: 'Never in a million years', back: 'ไม่อย่างแน่นอน' },
+      { id: 135, letter: 'N', front: 'Nickel and dime', back: 'ไม่สำคัญมาก' },
+      { id: 136, letter: 'N', front: 'Nine times out of ten', back: 'ก็มักจะเป็นแบบนั้นเสมอนะ' },
+      { id: 137, letter: 'N', front: 'Nine-to-five job', back: 'งานที่มีชั่วโมงการทำงานปกติ (ทำงาน 9 โมงเลิก 5 โมงงี้)' },
+      { id: 138, letter: 'N', front: 'Nip (something) in the bud', back: 'ตัดไฟตั้งแต่ต้นลม' },
+      { id: 139, letter: 'N', front: 'No holds barred', back: 'ไม่มีกฎระเบียบ' },
+      { id: 140, letter: 'N', front: 'No room to swing a cat', back: 'เล็กมากๆๆ แทบไม่มีพื้นที่' },
+      { id: 141, letter: 'N', front: 'Not cut out for (something)', back: 'ไม่มีความสามารถมากพอที่จะทำสิ่งนั้น' },
+      { id: 142, letter: 'N', front: 'Not know jack', back: 'ไม่รู้อะไรเลย' },
+      { id: 143, letter: 'N', front: 'Not lift a finger', back: 'ไม่ทำอะไรเลย ไม่ช่วยอะไรเลย' },
+      { id: 144, letter: 'N', front: 'Not mince words', back: 'พูดตรงไปตรงมาไม่อ้อมค้อม' },
+      { id: 145, letter: 'N', front: "Not one's cup of tea", back: 'ไม่ชอบ ไม่ใช่สไตล์' },
+      { id: 146, letter: 'N', front: 'Not playing with a full deck', back: 'ทำอะไรแบบไม่ฉลาด, ไม่ค่อยฉลาดเท่าไหร่' },
+      { id: 147, letter: 'N', front: 'Not sit well with (someone)', back: 'ไม่ค่อยลงรอย, ไม่ค่อยพอใจ' },
+      { id: 148, letter: 'N', front: 'Nothing to write home about', back: 'ทั่วไป ไม่พิเศษ' },
+      { id: 149, letter: 'N', front: 'Nuts and bolts', back: 'สิ่งที่จำเป็นต้องรู้เกี่ยวกับเรื่องใดเรื่องหนึ่ง' },
+
+      // [P] 150-155
+      { id: 150, letter: 'P', front: 'Pain in the neck', back: 'สิ่งที่สร้างความรำคาญอยู่เสมอ' },
+      { id: 151, letter: 'P', front: 'Pass the buck', back: 'ปัดความรับผิดชอบไปให้คนอื่น' },
+      { id: 152, letter: 'P', front: 'Pass with flying colors', back: 'ผ่านฉลุย' },
+      { id: 153, letter: 'P', front: 'Pay through the nose (for something)', back: 'จ่ายเงินเป็นจำนวนมาก' },
+      { id: 154, letter: 'P', front: 'Penny-pinching', back: 'ประหยัดมาก' },
+      { id: 155, letter: 'P', front: 'Perfect storm', back: 'สถานการณ์ย่ำแย่ที่เกิดขึ้นพร้อมๆ กัน' }
+    ];
+
+    const FILTER_OPTIONS = [
+      { key: 'ALL', label: 'ทั้งหมด 155' },
+      { key: 'G', label: 'G' },
+      { key: 'H', label: 'H' },
+      { key: 'I', label: 'I' },
+      { key: 'J', label: 'J' },
+      { key: 'K', label: 'K' },
+      { key: 'L', label: 'L' },
+      { key: 'M', label: 'M' },
+      { key: 'N', label: 'N' },
+      { key: 'P', label: 'P' }
+    ];
+
+    // Application State
+    let currentFilter = 'ALL';
+    let searchQuery = '';
+    let deck = [...ALL_IDIOMS];
+    let currentIndex = 0;
+    let isFlipped = false;
+    // Track status by idiom ID: 'known' | 'review'
+    const statusMap = {};
+
+    // DOM Elements
+    const filterContainer = document.getElementById('filter-container');
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const emptyState = document.getElementById('empty-state');
+    const cardUi = document.getElementById('card-ui');
+    const flashcardWrapper = document.getElementById('flashcard-wrapper');
+    const flashcardInner = document.getElementById('flashcard-inner');
+    const frontLetter = document.getElementById('front-letter');
+    const frontId = document.getElementById('front-id');
+    const backLetter = document.getElementById('back-letter');
+    const frontText = document.getElementById('front-text');
+    const backText = document.getElementById('back-text');
+    const backIdiomSub = document.getElementById('back-idiom-sub');
+    const speakBtn = document.getElementById('speak-btn');
+    const cardCounter = document.getElementById('card-counter');
+    const cardStatusBadge = document.getElementById('card-status-badge');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const shuffleBtn = document.getElementById('shuffle-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const resetModal = document.getElementById('reset-modal');
+    const cancelResetBtn = document.getElementById('cancel-reset-btn');
+    const confirmResetBtn = document.getElementById('confirm-reset-btn');
+    const markKnownBtn = document.getElementById('mark-known-btn');
+    const markReviewBtn = document.getElementById('mark-review-btn');
+    const knownCountEl = document.getElementById('known-count');
+    const reviewCountEl = document.getElementById('review-count');
+    const progressPercentEl = document.getElementById('progress-percent');
+    const totalReviewedEl = document.getElementById('total-reviewed');
+    const progressKnownEl = document.getElementById('progress-known');
+    const progressReviewEl = document.getElementById('progress-review');
+
+    // Initialize Filter Pills
+    function renderFilters() {
+      filterContainer.innerHTML = '';
+      FILTER_OPTIONS.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = currentFilter === opt.key;
+        const count = opt.key === 'ALL'
+          ? ALL_IDIOMS.length
+          : ALL_IDIOMS.filter(i => i.letter === opt.key).length;
+
+        btn.textContent = opt.key === 'ALL' ? opt.label : `${opt.label} (${count})`;
+        btn.className = `px-3.5 py-1.5 rounded-xl text-sm font-medium transition shrink-0 ${
+          isActive
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : 'bg-white text-slate-600 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-600'
+        }`;
+        btn.addEventListener('click', () => {
+          currentFilter = opt.key;
+          rebuildDeck();
+        });
+        filterContainer.appendChild(btn);
+      });
+    }
+
+    // Rebuild deck based on filter and search query
+    function rebuildDeck() {
+      const q = searchQuery.trim().toLowerCase();
+      deck = ALL_IDIOMS.filter(item => {
+        const matchLetter = currentFilter === 'ALL' || item.letter === currentFilter;
+        const matchQuery = !q ||
+          item.front.toLowerCase().includes(q) ||
+          item.back.toLowerCase().includes(q);
+        return matchLetter && matchQuery;
+      });
+      currentIndex = 0;
+      resetCardView();
+      renderFilters();
+      renderCard();
+    }
+
+    // Reset flip state
+    function resetCardView() {
+      isFlipped = false;
+      flashcardInner.classList.remove('rotate-y-180');
+    }
+
+    // Render Current Card
+    function renderCard() {
+      if (deck.length === 0) {
+        emptyState.classList.remove('hidden');
+        cardUi.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      cardUi.classList.remove('hidden');
+
+      const item = deck[currentIndex];
+      frontLetter.textContent = item.letter;
+      frontId.textContent = `#${item.id}`;
+      backLetter.textContent = item.letter;
+      frontText.textContent = item.front;
+      backText.textContent = item.back;
+      backIdiomSub.textContent = item.front;
+
+      cardCounter.textContent = `ใบที่ ${currentIndex + 1} จาก ${deck.length}`;
+
+      // Update status badge
+      const status = statusMap[item.id];
+      if (status === 'known') {
+        cardStatusBadge.textContent = 'จำได้แล้ว';
+        cardStatusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+      } else if (status === 'review') {
+        cardStatusBadge.textContent = 'ยังจำไม่ได้';
+        cardStatusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700';
+      } else {
+        cardStatusBadge.className = 'hidden';
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === deck.length - 1;
+    }
+
+    // Update Progress Bar & Counters
+    function updateStats() {
+      let known = 0;
+      let review = 0;
+      ALL_IDIOMS.forEach(item => {
+        if (statusMap[item.id] === 'known') known++;
+        else if (statusMap[item.id] === 'review') review++;
+      });
+
+      const total = ALL_IDIOMS.length;
+      const reviewed = known + review;
+      const percent = Math.round((known / total) * 100);
+
+      knownCountEl.textContent = known;
+      reviewCountEl.textContent = review;
+      totalReviewedEl.textContent = reviewed;
+      progressPercentEl.textContent = `${percent}%`;
+
+      progressKnownEl.style.width = `${(known / total) * 100}%`;
+      progressReviewEl.style.width = `${(review / total) * 100}%`;
+    }
+
+    // Toggle Card Flip
+    function flipCard() {
+      if (deck.length === 0) return;
+      isFlipped = !isFlipped;
+      flashcardInner.classList.toggle('rotate-y-180', isFlipped);
+    }
+
+    // Navigate Cards
+    function goPrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        resetCardView();
+        renderCard();
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < deck.length - 1) {
+        currentIndex++;
+        resetCardView();
+        renderCard();
+      }
+    }
+
+    // Shuffle Deck (Fisher-Yates)
+    function shuffleDeck() {
+      if (deck.length <= 1) return;
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      resetCardView();
+      renderCard();
+    }
+
+    // Mark Card Status
+    function markStatus(status) {
+      if (deck.length === 0) return;
+      const item = deck[currentIndex];
+      statusMap[item.id] = status;
+      updateStats();
+      renderCard();
+
+      if (currentIndex < deck.length - 1) {
+        setTimeout(() => {
+          goNext();
+        }, 250);
+      }
+    }
+
+    // Pronounce English Idiom using Web Speech API
+    function speakIdiom(e) {
+      e.stopPropagation();
+      if (deck.length === 0 || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const text = deck[currentIndex].front;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.error('Speech synthesis error:', err);
+      }
+    }
+
+    // Event Listeners
+    flashcardWrapper.addEventListener('click', flipCard);
+    speakBtn.addEventListener('click', speakIdiom);
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+    shuffleBtn.addEventListener('click', shuffleDeck);
+    markKnownBtn.addEventListener('click', () => markStatus('known'));
+    markReviewBtn.addEventListener('click', () => markStatus('review'));
+
+    // Search input handling
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      rebuildDeck();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      rebuildDeck();
+      searchInput.focus();
+    });
+
+    // Reset modal handling
+    resetBtn.addEventListener('click', () => resetModal.classList.remove('hidden'));
+    cancelResetBtn.addEventListener('click', () => resetModal.classList.add('hidden'));
+    confirmResetBtn.addEventListener('click', () => {
+      Object.keys(statusMap).forEach(k => delete statusMap[k]);
+      currentFilter = 'ALL';
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      updateStats();
+      rebuildDeck();
+      resetModal.classList.add('hidden');
+    });
+
+    // Keyboard Shortcuts (ignore when typing in search box)
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement === searchInput) return;
+      if (!resetModal.classList.contains('hidden')) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowLeft') {
+        goPrev();
+      } else if (e.code === 'ArrowRight') {
+        goNext();
+      }
+    });
+
+    // Initial Load
+    renderFilters();
+    renderCard();
+    updateStats();
+  </script>
+</body>
+</html>
